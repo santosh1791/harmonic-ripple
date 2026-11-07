@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmonic Ripple - Audio Visual Sandbox</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/tone"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="ui-overlay">
+    <h1>Harmonic Ripple</h1>
+    <p>A generative audio-visual sandbox.</p>
+    <div id="controls">
+      <button id="btn-start">Start Audio Engine</button>
+      <button id="btn-clear" disabled>Clear Canvas</button>
+      <div class="instructions">
+        <p><strong>Tap/Click</strong>: Place a Pulsar (emits ripples)</p>
+        <p><strong>Drag</strong>: Draw a String (plucks when hit)</p>
+      </div>
+    </div>
+  </div>
+  <canvas id="canvas"></canvas>
+  <script src="MathUtils.js"></script>
+  <script src="AudioEngine.js"></script>
+  <script src="Engine.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

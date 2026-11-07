@@ -1,0 +1,114 @@
+:root {
+  --bg-color: #05050a;
+  --text-color: #e0e0ff;
+  --accent-color: #7b61ff;
+  --panel-bg: rgba(20, 20, 30, 0.4);
+  --panel-border: rgba(100, 100, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Outfit', sans-serif;
+  overflow: hidden; /* Prevent scrolling */
+  user-select: none;
+}
+
+#canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+#ui-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  padding: 1.5rem;
+  border-radius: 16px;
+  max-width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+#ui-overlay h1 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+  background: linear-gradient(90deg, #fff, #a395ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#ui-overlay p {
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.5rem;
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+button {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: rgba(123, 97, 255, 0.2);
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#btn-start {
+  background: linear-gradient(135deg, var(--accent-color), #4a3aff);
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(123, 97, 255, 0.4);
+}
+
+#btn-start:hover {
+  background: linear-gradient(135deg, #8a73ff, #5c4dff);
+  box-shadow: 0 6px 20px rgba(123, 97, 255, 0.6);
+}
+
+.instructions {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.instructions p {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
